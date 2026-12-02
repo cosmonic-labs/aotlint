@@ -1,0 +1,27 @@
+{
+  "generated": true,
+  "name": "scriptc",
+  "source": "https://scriptc.dev/docs/limitations",
+  "status": "verified",
+  "verifiedWith": "0.4.17",
+  "rules": {
+    "no-extend-native": "error",
+    "no-proto": "error",
+    "no-standalone-this": "error",
+    "no-double-assertion": "error",
+    "no-ts-suppressions": "error",
+    "no-delete-required-property": "error",
+    "no-eval": "error",
+    "no-property-descriptors": "error"
+  },
+  "evidence": {
+    "no-extend-native": "rejected: probe.ts:3:63 - error SC1090: method calls like '([] as any).tccHelper' is not supported yet 2 | function probe(): string { 3 | (Array.prototype as any).tccHelp | replace: rejected: probe.ts:3:3 - error SC1092: replacing the built-in 'Array.prototype.at' here is not supported: the program calls it at probe.ts:3:55, and compiled code does no | object-prototype: compiles but prints \"RUN ERROR: Uncaught TypeError: scriptc: Object.prototype reflection and mutation are not supported yet [SC1090]\" where Node prints \"7\"",
+    "no-proto": "compiles but prints \"undefined\" where Node prints \"hi\" | literal-instanceof: rejected: probe.ts:3:63 - error SC1090: 'instanceof Array' (this built-in class has no run-time class test yet: test what the value has instead, such as `typeof value ===",
+    "no-standalone-this": "rejected: probe.ts:1:33 - error SC0001: 'this' implicitly has type 'any' because it does not have a type annotation. 1 | function who(): string { return this === undefine",
+    "no-double-assertion": "rejected: probe.ts:3:13 - error SC1090: 'string' values where 'number' is expected is not supported yet 2 | function probe(): string { 3 | const n = (\"x\" as any) as numbe",
+    "no-ts-suppressions": "rejected: probe.ts:4:19 - error SC1090: 'string' values where 'number' is expected is not supported yet 3 | // @ts-ignore 4 | const n: number = \"x\"; return (\"\" + (n)); | ",
+    "no-delete-required-property": "rejected: probe.ts:3:55 - error SC1090: 'delete' of 'a': the operand's type '{ a: number; b: number }' declares 'a' required, so it cannot be absent (only an optional fie",
+    "no-eval": "compiles but prints \"RUN ERROR: Uncaught EvalError: Code generation from strings disallowed for this context\" where Node prints \"2\" | function-constructor: rejected: probe.ts:3:13 - error SC1090: 'number' values where '() => number' is expected is not supported yet 2 | function probe(): string { 3 | const f = new Function(\"r",
+    "no-property-descriptors": "rejected: probe.ts:3:33 - error SC2020: 'Object.defineProperty' is part of the standard library types but has no scriptc lowering yet 2 | function probe(): string { 3 | c"
+  }
+}

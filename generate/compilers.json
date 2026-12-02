@@ -1,0 +1,33 @@
+{
+  "_comment": "Placeholders: {root} project root, {here} this directory, {src} probe .ts, {out} output path. A null run means compile-only.",
+  "perry": {
+    "version": "{root}/node_modules/.bin/perry --version | awk '{print $NF}'",
+    "compile": "{root}/node_modules/.bin/perry compile {src} -o {out}",
+    "run": "{out}"
+  },
+  "porffor": {
+    "version": "{root}/node_modules/.bin/porf --version",
+    "compile": "{root}/node_modules/.bin/porf native {src} -o {out}",
+    "run": "{out}"
+  },
+  "scriptc": {
+    "version": "{root}/node_modules/.bin/scriptc --version",
+    "compile": "{root}/node_modules/.bin/scriptc build {src} -o {out} --tier=static-only && {root}/node_modules/.bin/scriptc coverage {src} --fail-on=dynamic",
+    "run": "{out}"
+  },
+  "perry-wit": {
+    "version": "node {here}/perry-wit.mjs version",
+    "compile": "node {here}/perry-wit.mjs compile {src} {out}.wasm",
+    "run": "node {here}/perry-wit.mjs run {out}.wasm"
+  },
+  "typescriptcompiler": {
+    "version": "node {here}/tslang.mjs version",
+    "compile": "node {here}/tslang.mjs compile {src} {out}.o",
+    "run": "node {here}/tslang.mjs run {src}"
+  },
+  "sts": {
+    "version": "node {here}/sts.mjs version",
+    "compile": "node {here}/sts.mjs compile {src}",
+    "run": "node {here}/sts.mjs run {src}"
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "compiler": "perry-wit",
+  "version": "0.2.4",
+  "date": "2026-12-02T21:16:42.253Z",
+  "results": {
+    "control": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-delete": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-for-in": {
+      "compiled": false,
+      "expected": "a,b",
+      "message": "src/probe.ts:2:8: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-prototype-assignment": {
+      "compiled": true,
+      "expected": "b",
+      "output": "a",
+      "matches": false
+    },
+    "no-extend-native": {
+      "compiled": false,
+      "expected": "7",
+      "message": "src/probe.ts:3:4: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-proto": {
+      "compiled": false,
+      "expected": "hi",
+      "message": "src/probe.ts:3:87: error[type-mismatch]: property __proto__ does not exist on this shape (subset rule R1)"
+    },
+    "no-var": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-generators": {
+      "compiled": false,
+      "expected": "1,2",
+      "message": "src/probe.ts:1:1: error[unsupported-construct]: generator function gen is not supported yet\n  src/probe.ts:3:45: while instantiating 'gen'"
+    },
+    "no-bigint": {
+      "compiled": true,
+      "expected": "27021597764222979",
+      "output": "27021597764222979",
+      "matches": true
+    },
+    "no-private-fields": {
+      "compiled": true,
+      "expected": "42",
+      "output": "42",
+      "matches": true
+    },
+    "no-global-this": {
+      "compiled": false,
+      "expected": "present",
+      "message": "src/probe.ts:3:9: error[missing-type-annotation]: cannot infer the type of binding 'g'\n  help: Add a concrete type annotation to this binding."
+    },
+    "no-dynamic-import": {
+      "compiled": false,
+      "expected": "object",
+      "message": "src/probe.ts:2:8: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-new-target": {
+      "compiled": false,
+      "expected": "base",
+      "message": "src/probe.ts:1:53: error[unsupported-construct]: this expression form is not supported yet\n  src/probe.ts:3:10: while instantiating 'B::constructor'"
+    },
+    "no-arguments": {
+      "compiled": false,
+      "expected": "2",
+      "message": "error[unsupported-type]: type __perry_arguments_object is not supported yet\n  in parameter 'arguments' of 'count'\n  src/probe.ts:3:17: while instantiating 'count'"
+    },
+    "no-standalone-this": {
+      "compiled": false,
+      "expected": "unbound",
+      "message": "src/probe.ts:1:33: error[unsupported-construct]: 'this' is only supported inside class constructors, methods, and accessors\n  src/probe.ts:3:10: while instantiating 'who'"
+    },
+    "no-angle-bracket-cast": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-double-assertion": {
+      "compiled": true,
+      "expected": "x1",
+      "output": "x1",
+      "matches": true
+    },
+    "no-function-type-members": {
+      "compiled": false,
+      "expected": "2",
+      "message": "src/probe.ts:1:1: error[unsupported-construct]: interface H: methods are not supported yet"
+    },
+    "no-ts-suppressions": {
+      "compiled": false,
+      "expected": "x",
+      "message": "src/probe.ts:4:7: error[type-mismatch]: value type perry.string  differs from the expected type builtin.fp64"
+    },
+    "no-in-operator": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-function-expressions": {
+      "compiled": true,
+      "expected": "fe",
+      "output": "fe",
+      "matches": true
+    },
+    "no-class-expressions": {
+      "compiled": false,
+      "expected": "ce",
+      "message": "src/probe.ts:3:9: error[missing-type-annotation]: cannot infer the type of binding 'C'\n  help: Add a concrete type annotation to this binding."
+    },
+    "require-constructor-for-field-initializers": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-index-signatures": {
+      "compiled": false,
+      "expected": "1",
+      "message": "src/probe.ts:3:9: error[type-mismatch]: value type perry.record <shape_4 { x: builtin.fp64  }> differs from the expected type perry.record <shape_2 { }>"
+    },
+    "no-intersection-types": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-conditional-types": {
+      "compiled": false,
+      "expected": "s",
+      "message": "src/probe.ts:3:9: error[missing-type-annotation]: cannot infer the type of binding 'v'\n  help: Add a concrete type annotation to this binding."
+    },
+    "no-mapped-types": {
+      "compiled": false,
+      "expected": "true",
+      "message": "src/probe.ts:3:9: error[missing-type-annotation]: cannot infer the type of binding 'f'\n  help: Add a concrete type annotation to this binding."
+    },
+    "no-destructuring-assignment": {
+      "compiled": true,
+      "expected": "21",
+      "output": "21",
+      "matches": true
+    },
+    "no-comma-operator": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-definite-assignment": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-unknown": {
+      "compiled": true,
+      "expected": "uk",
+      "output": "uk",
+      "matches": true
+    },
+    "no-proxy": {
+      "compiled": false,
+      "expected": "object",
+      "message": "src/probe.ts:3:31: error[unsupported-type]: type Proxy is not supported yet"
+    },
+    "no-symbols": {
+      "compiled": false,
+      "expected": "Symbol(k)",
+      "message": "src/probe.ts:3:9: error[unsupported-type]: type Symbol is not supported yet"
+    },
+    "no-weak-collections": {
+      "compiled": false,
+      "expected": "1",
+      "message": "src/probe.ts:3:9: error[unsupported-type]: type WeakMap is not supported yet"
+    },
+    "no-dynamic-regexp": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-thenable-resolve": {
+      "compiled": false,
+      "expected": "settled",
+      "message": "src/probe.ts:1:62: error[unsupported-construct]: resolving a Promise with another Promise is not supported yet\n  src/probe.ts:1:33: while instantiating 'anonymous function'"
+    },
+    "no-promise-constructor": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-json-reviver-or-indent": {
+      "compiled": false,
+      "expected": "{\n  \"a\": 1\n}",
+      "message": "src/probe.ts:3:9: error[unsupported-construct]: JSON revivers and indentation are not supported (accepted profile): parse into a typed shape and transform it in code"
+    },
+    "no-string-from-char-code": {
+      "compiled": false,
+      "expected": "Hi",
+      "message": "src/probe.ts:3:10: error[unsupported-construct]: fromCharCode uses UTF-16 code units; use fromCodePoint"
+    },
+    "no-for-of-iterables": {
+      "compiled": true,
+      "expected": "a",
+      "output": "a",
+      "matches": true
+    },
+    "no-host-apis": {
+      "compiled": true,
+      "expected": "host\nok",
+      "output": "host\nok",
+      "matches": true
+    },
+    "no-any": {
+      "compiled": true,
+      "expected": "4",
+      "output": "4",
+      "matches": true
+    },
+    "no-unsafe-access": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-throw-non-error": {
+      "compiled": true,
+      "expected": "boom",
+      "output": "boom",
+      "matches": true
+    },
+    "require-variant-object-unions": {
+      "compiled": false,
+      "expected": "A",
+      "message": "src/probe.ts:3:9: error[unsupported-type]: union members need a literal `tag`"
+    },
+    "no-delete-required-property": {
+      "compiled": false,
+      "expected": "2",
+      "message": "src/probe.ts:2:8: error[unsupported-construct]: delete operator is only supported on Record<K, V> dictionary types or optional record fields"
+    },
+    "no-bigint-tostring": {
+      "compiled": false,
+      "expected": "15",
+      "message": "src/probe.ts:3:37: error[unsupported-construct]: method toString is not supported on bigint yet"
+    },
+    "no-computed-field-access": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-top-level-side-effects": {
+      "compiled": true,
+      "expected": "2,1",
+      "output": "2,1",
+      "matches": true
+    },
+    "no-top-level-await": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-non-erasable-syntax": {
+      "compiled": false,
+      "expected": "1",
+      "message": "src/probe.ts:1:1: error[unsupported-construct]: TypeScript enum declarations are not supported yet; use a union of string or number literals instead"
+    },
+    "require-explicit-export-types": {
+      "compiled": true,
+      "expected": "2,4",
+      "output": "2,4",
+      "matches": true
+    },
+    "no-es-modules": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-async-functions": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-promises": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-map-set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-date": {
+      "compiled": true,
+      "expected": "ok",
+      "output": "ok",
+      "matches": true
+    },
+    "no-void-operator": {
+      "compiled": false,
+      "expected": "undefined",
+      "message": "src/probe.ts:3:9: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-extend-native#replace": {
+      "compiled": false,
+      "expected": "42",
+      "message": "src/probe.ts:3:4: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-extend-native#object-prototype": {
+      "compiled": false,
+      "expected": "7",
+      "message": "src/probe.ts:3:4: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-proto#untyped": {
+      "compiled": false,
+      "expected": "hi",
+      "message": "src/probe.ts:3:52: error[type-mismatch]: property __proto__ does not exist on this shape (subset rule R1)"
+    },
+    "no-proto#literal-instanceof": {
+      "compiled": false,
+      "expected": "true",
+      "message": "src/probe.ts:3:44: error[unsupported-construct]: instanceof Array is not supported yet"
+    },
+    "no-bigint#constructor": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-map-set#set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-reflect": {
+      "compiled": false,
+      "expected": "true",
+      "message": "src/probe.ts:3:30: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-eval": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-eval#function-constructor": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-property-descriptors": {
+      "compiled": false,
+      "expected": "4",
+      "message": "src/probe.ts:2:8: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-prototype-apis": {
+      "compiled": false,
+      "expected": "hi",
+      "message": "src/probe.ts:2:8: error[unsupported-construct]: this expression form is not supported yet"
+    },
+    "no-weak-collections#weak-set": {
+      "compiled": false,
+      "expected": "true",
+      "message": "src/probe.ts:3:9: error[unsupported-type]: type WeakSet is not supported yet"
+    },
+    "no-weak-collections#weak-ref": {
+      "compiled": false,
+      "expected": "true",
+      "message": "src/probe.ts:3:29: error[unsupported-type]: type WeakRef is not supported yet"
+    },
+    "no-namespaces": {
+      "compiled": false,
+      "expected": "3",
+      "message": "src/probe.ts:3:9: error[unsupported-type]: type Shapes.Point is not supported yet"
+    },
+    "no-thenable-resolve#async-return": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-thenable-resolve#then-return": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    }
+  }
+}

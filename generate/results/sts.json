@@ -1,0 +1,400 @@
+{
+  "compiler": "sts",
+  "version": "pxt-core 13.3.2 / pxt-microbit 9.1.2",
+  "date": "2026-12-02T21:16:50.228Z",
+  "results": {
+    "control": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-delete": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-for-in": {
+      "compiled": false,
+      "expected": "a,b",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,80): error TS9202: ForInStatement not supported"
+    },
+    "no-prototype-assignment": {
+      "compiled": false,
+      "expected": "b",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,4): error TS9235: Unknown or undeclared identifier"
+    },
+    "no-extend-native": {
+      "compiled": false,
+      "expected": "7",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,10): error TS2339: Property 'prototype' does not exist on type 'typeof Array'."
+    },
+    "no-proto": {
+      "compiled": false,
+      "expected": "hi",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,87): error TS9200: Assertion failed"
+    },
+    "no-var": {
+      "compiled": false,
+      "expected": "2",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,3): error TS9260: variable needs to be defined using 'let' instead of 'var'"
+    },
+    "no-generators": {
+      "compiled": false,
+      "expected": "1,2",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\n?(1,1): error TS2318: Cannot find global type 'IterableIterator'.\n\nmain.ts(1,18): error TS2304: Cannot find name 'Generator'."
+    },
+    "no-bigint": {
+      "compiled": false,
+      "expected": "27021597764222979",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,37): error TS1005: ',' expected.\n\nmain.ts(3,39): error TS1005: '=' expected.\n\nmain.ts(3,42): error TS1005: ',' expected."
+    },
+    "no-private-fields": {
+      "compiled": false,
+      "expected": "42",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,11): error TS1127: Invalid character.\n\nmain.ts(1,50): error TS1127: Invalid character."
+    },
+    "no-global-this": {
+      "compiled": false,
+      "expected": "present",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,21): error TS2304: Cannot find name 'globalThis'."
+    },
+    "no-dynamic-import": {
+      "compiled": false,
+      "expected": "object",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\n?(1,1): error TS2318: Cannot find global type 'Promise'.\n\nmain.ts(3,17): error TS2711: A dynamic import call returns a 'Promise'. Make sure you have a declaration for 'Promise' or include 'ES2015' in your `--lib` option.\n\nmain.ts(3,24): error TS2691: An import "
+    },
+    "no-new-target": {
+      "compiled": false,
+      "expected": "base",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,53): error TS9202: MetaProperty not supported\n\nmain.ts(1,68): error TS9235: Unknown or undeclared identifier"
+    },
+    "no-arguments": {
+      "compiled": false,
+      "expected": "2",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,65): error TS2339: Property 'length' does not exist on type 'IArguments'."
+    },
+    "no-standalone-this": {
+      "compiled": false,
+      "expected": "unbound",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,33): error TS9208: 'this' used outside of a method"
+    },
+    "no-angle-bracket-cast": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-double-assertion": {
+      "compiled": true,
+      "expected": "x1",
+      "output": "x1",
+      "matches": true
+    },
+    "no-function-type-members": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-ts-suppressions": {
+      "compiled": true,
+      "expected": "x",
+      "output": "x",
+      "matches": true
+    },
+    "no-in-operator": {
+      "compiled": false,
+      "expected": "true",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,52): error TS9250: unsupported operator"
+    },
+    "no-function-expressions": {
+      "compiled": true,
+      "expected": "fe",
+      "output": "fe",
+      "matches": true
+    },
+    "no-class-expressions": {
+      "compiled": false,
+      "expected": "ce",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,13): error TS9202: ClassExpression not supported - declare a class as class C {} not let C = class {}\n\nmain.ts(3,60): error TS9221: new expression only supported on class types"
+    },
+    "require-constructor-for-field-initializers": {
+      "compiled": false,
+      "expected": "5",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,11): error TS9209: class field initializers currently require an explicit constructor"
+    },
+    "no-index-signatures": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-intersection-types": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-conditional-types": {
+      "compiled": false,
+      "expected": "s",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,17): error TS1005: ';' expected."
+    },
+    "no-mapped-types": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-destructuring-assignment": {
+      "compiled": true,
+      "expected": "21",
+      "output": "21",
+      "matches": true
+    },
+    "no-comma-operator": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-definite-assignment": {
+      "compiled": false,
+      "expected": "3",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,12): error TS1005: '=' expected.\n\nmain.ts(1,13): error TS1109: Expression expected."
+    },
+    "no-unknown": {
+      "compiled": false,
+      "expected": "uk",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,12): error TS2304: Cannot find name 'unknown'."
+    },
+    "no-proxy": {
+      "compiled": false,
+      "expected": "object",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,39): error TS2304: Cannot find name 'Proxy'."
+    },
+    "no-symbols": {
+      "compiled": false,
+      "expected": "Symbol(k)",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,21): error TS2304: Cannot find name 'Symbol'.\n\nmain.ts(3,43): error TS2339: Property 'toString' does not exist on type 'symbol'."
+    },
+    "no-weak-collections": {
+      "compiled": false,
+      "expected": "1",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,17): error TS2304: Cannot find name 'WeakMap'."
+    },
+    "no-dynamic-regexp": {
+      "compiled": false,
+      "expected": "true",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,35): error TS2693: 'RegExp' only refers to a type, but is being used as a value here."
+    },
+    "no-thenable-resolve": {
+      "compiled": false,
+      "expected": "settled",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,15): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(1,37): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(1,54): error TS7006: Parameter 'res' implicitly has an 'any' type.\n\nmain.ts(1,66): error TS2304: Cannot find name 'Promise'."
+    },
+    "no-promise-constructor": {
+      "compiled": false,
+      "expected": "made",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,12): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(3,34): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(3,51): error TS7006: Parameter 'res' implicitly has an 'any' type."
+    },
+    "no-json-reviver-or-indent": {
+      "compiled": false,
+      "expected": "{\n  \"a\": 1\n}",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,13): error TS2554: Expected 1 arguments, but got 2."
+    },
+    "no-string-from-char-code": {
+      "compiled": true,
+      "expected": "Hi",
+      "output": "Hi",
+      "matches": true
+    },
+    "no-for-of-iterables": {
+      "compiled": false,
+      "expected": "a",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,17): error TS2304: Cannot find name 'Map'."
+    },
+    "no-host-apis": {
+      "compiled": true,
+      "expected": "host\nok",
+      "output": "host\nok",
+      "matches": true
+    },
+    "no-any": {
+      "compiled": true,
+      "expected": "4",
+      "output": "4",
+      "matches": true
+    },
+    "no-unsafe-access": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-throw-non-error": {
+      "compiled": true,
+      "expected": "boom",
+      "output": "boom",
+      "matches": true
+    },
+    "require-variant-object-unions": {
+      "compiled": true,
+      "expected": "A",
+      "output": "A",
+      "matches": true
+    },
+    "no-delete-required-property": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-bigint-tostring": {
+      "compiled": false,
+      "expected": "15",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,22): error TS1005: ',' expected.\n\nmain.ts(3,24): error TS1005: '=' expected.\n\nmain.ts(3,27): error TS1005: ',' expected."
+    },
+    "no-computed-field-access": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-top-level-side-effects": {
+      "compiled": true,
+      "expected": "2,1",
+      "output": "2,1",
+      "matches": true
+    },
+    "no-top-level-await": {
+      "compiled": false,
+      "expected": "5",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,23): error TS1308: 'await' expression is only allowed within an async function.\n\nmain.ts(1,29): error TS2304: Cannot find name 'Promise'."
+    },
+    "no-non-erasable-syntax": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "require-explicit-export-types": {
+      "compiled": false,
+      "expected": "2,4",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,1): error TS1148: all symbols in top-level scope are always exported; please use a namespace if you want to export only some"
+    },
+    "no-es-modules": {
+      "compiled": false,
+      "expected": "1",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,1): error TS1148: all symbols in top-level scope are always exported; please use a namespace if you want to export only some"
+    },
+    "no-async-functions": {
+      "compiled": false,
+      "expected": "called",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,23): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(3,12): error TS2304: Cannot find name 'Promise'."
+    },
+    "no-promises": {
+      "compiled": false,
+      "expected": "made",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,13): error TS2304: Cannot find name 'Promise'."
+    },
+    "no-map-set": {
+      "compiled": false,
+      "expected": "1",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,17): error TS2304: Cannot find name 'Map'."
+    },
+    "no-date": {
+      "compiled": false,
+      "expected": "ok",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,21): error TS2304: Cannot find name 'Date'."
+    },
+    "no-void-operator": {
+      "compiled": false,
+      "expected": "undefined",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,9): error TS7005: Variable 'v' implicitly has an 'any' type."
+    },
+    "no-extend-native#replace": {
+      "compiled": false,
+      "expected": "42",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,10): error TS2339: Property 'prototype' does not exist on type 'typeof Array'.\n\nmain.ts(3,59): error TS2339: Property 'at' does not exist on type 'number[]'."
+    },
+    "no-extend-native#object-prototype": {
+      "compiled": false,
+      "expected": "7",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,11): error TS2339: Property 'prototype' does not exist on type 'typeof Object'."
+    },
+    "no-proto#untyped": {
+      "compiled": false,
+      "expected": "hi",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,52): error TS9200: Assertion failed"
+    },
+    "no-proto#literal-instanceof": {
+      "compiled": false,
+      "expected": "true",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,63): error TS2359: The right-hand side of an 'instanceof' expression must be of type 'any' or of a type assignable to the 'Function' interface type."
+    },
+    "no-bigint#constructor": {
+      "compiled": false,
+      "expected": "5",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,15): error TS2304: Cannot find name 'BigInt'."
+    },
+    "no-map-set#set": {
+      "compiled": false,
+      "expected": "1",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,17): error TS2304: Cannot find name 'Set'."
+    },
+    "no-reflect": {
+      "compiled": false,
+      "expected": "true",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,35): error TS2304: Cannot find name 'Reflect'."
+    },
+    "no-eval": {
+      "compiled": false,
+      "expected": "2",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,15): error TS2304: Cannot find name 'eval'."
+    },
+    "no-eval#function-constructor": {
+      "compiled": false,
+      "expected": "3",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,17): error TS2693: 'Function' only refers to a type, but is being used as a value here."
+    },
+    "no-property-descriptors": {
+      "compiled": false,
+      "expected": "4",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,40): error TS2339: Property 'defineProperty' does not exist on type 'typeof Object'."
+    },
+    "no-prototype-apis": {
+      "compiled": false,
+      "expected": "hi",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,59): error TS2339: Property 'setPrototypeOf' does not exist on type 'typeof Object'."
+    },
+    "no-weak-collections#weak-set": {
+      "compiled": false,
+      "expected": "true",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,17): error TS2304: Cannot find name 'WeakSet'."
+    },
+    "no-weak-collections#weak-ref": {
+      "compiled": false,
+      "expected": "true",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,37): error TS2304: Cannot find name 'WeakRef'."
+    },
+    "no-namespaces": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-thenable-resolve#async-return": {
+      "compiled": false,
+      "expected": "made",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(1,25): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(1,79): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(3,12): error TS2304: Cannot find name 'Promise'."
+    },
+    "no-thenable-resolve#then-return": {
+      "compiled": false,
+      "expected": "made",
+      "message": "Using target microbit with build engine yotta\n  target: v9.1.2 node_modules/pxt-microbit\n  pxt-core: v13.2.17 node_modules/pxt-core\nbuilding sts\nmain.ts(3,12): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(3,30): error TS2304: Cannot find name 'Promise'.\n\nmain.ts(3,60): error TS2304: Cannot find name 'Promise'."
+    }
+  }
+}

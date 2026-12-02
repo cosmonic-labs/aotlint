@@ -1,0 +1,795 @@
+{
+  "rules": [
+    {
+      "name": "no-delete",
+      "category": "syntax",
+      "title": "No delete operator",
+      "why": "Object layouts must be fixed at compile time.",
+      "example": "delete obj.key",
+      "workaround": "obj.key = undefined",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "UnaryExpression[operator='delete']"
+      }
+    },
+    {
+      "name": "no-for-in",
+      "category": "syntax",
+      "title": "No for...in loops",
+      "why": "Enumerates dynamic keys and the prototype chain.",
+      "example": "for (const k in obj) {}",
+      "workaround": "for (const k of Object.keys(obj)) {}",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "ForInStatement"
+      }
+    },
+    {
+      "name": "no-prototype-assignment",
+      "category": "syntax",
+      "title": "No writes to a prototype",
+      "why": "Prototype mutation defeats fixed layouts; several compilers ignore it silently. Covers X.prototype.m = \u2026, X.prototype = \u2026, delete and Object.assign, also through casts.",
+      "example": "Widget.prototype.render = fn",
+      "workaround": "class Widget { render() {} }",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-extend-native",
+      "category": "syntax",
+      "title": "Do not modify built-in prototypes",
+      "why": "Perry makes built-in prototype members read-only; others reject prototype mutation outright.",
+      "example": "Array.prototype.last = fn",
+      "workaround": "function last<T>(xs: T[]) {}",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-proto",
+      "category": "syntax",
+      "title": "No __proto__",
+      "why": "Prototype access by name is dynamic; compilers ignore or mishandle it. Covers obj.__proto__ and { __proto__: x } in object literals.",
+      "example": "obj.__proto__ = base",
+      "workaround": "class Derived extends Base {}",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-var",
+      "category": "syntax",
+      "title": "No var declarations",
+      "why": "Function-scoped hoisting complicates closure layout.",
+      "example": "var count = 0",
+      "workaround": "let count = 0",
+      "enforce": {
+        "kind": "eslint",
+        "rule": "no-var"
+      }
+    },
+    {
+      "name": "no-generators",
+      "category": "syntax",
+      "title": "No generators or async generators",
+      "why": "Generators need resumable stack frames, which static compilers often do not implement.",
+      "test262": [
+        "generators",
+        "async-iteration"
+      ],
+      "example": "function* ids() { yield 1 }",
+      "workaround": "function ids(): number[] { return [1] }",
+      "enforce": {
+        "kind": "pattern",
+        "selector": ":function[generator=true]"
+      }
+    },
+    {
+      "name": "no-async-functions",
+      "category": "syntax",
+      "title": "No async functions or await",
+      "why": "Some targets have no promises or event loop to suspend on.",
+      "example": "async function load() {}",
+      "enforce": {
+        "kind": "pattern",
+        "selector": ":function[async=true], AwaitExpression, ForOfStatement[await=true], VariableDeclaration[kind='await using']"
+      }
+    },
+    {
+      "name": "no-bigint",
+      "category": "syntax",
+      "title": "No BigInt",
+      "why": "Needs an arbitrary-precision integer runtime.",
+      "test262": [
+        "BigInt"
+      ],
+      "example": "const big = 10n",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "BigInt"
+        ],
+        "selector": "Literal[bigint]"
+      }
+    },
+    {
+      "name": "no-private-fields",
+      "category": "syntax",
+      "title": "No #private fields or methods (use TypeScript private)",
+      "why": "Runtime private names need engine support; TypeScript private is erased.",
+      "test262": [
+        "class-fields-private",
+        "class-methods-private"
+      ],
+      "example": "class A { #secret = 1 }",
+      "workaround": "class A { private secret = 1 }",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "PrivateIdentifier"
+      }
+    },
+    {
+      "name": "no-global-this",
+      "category": "syntax",
+      "title": "No globalThis",
+      "why": "Global lookup and mutation cannot be resolved statically. Installing globals belongs in a separate layer.",
+      "test262": [
+        "globalThis"
+      ],
+      "example": "globalThis.config",
+      "workaround": "import { config } from \"./config\"",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "globalThis"
+        ]
+      }
+    },
+    {
+      "name": "no-dynamic-import",
+      "category": "syntax",
+      "title": "No dynamic import()",
+      "why": "The module graph must be static.",
+      "test262": [
+        "dynamic-import"
+      ],
+      "example": "await import(\"./mod\")",
+      "workaround": "import * as mod from \"./mod\"",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "ImportExpression"
+      }
+    },
+    {
+      "name": "no-es-modules",
+      "category": "module",
+      "title": "No import or export declarations",
+      "why": "Static TypeScript has no ES modules: a program is one global scope organized with namespaces.",
+      "example": "import { a } from \"./a\"",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "ImportDeclaration, ExportNamedDeclaration, ExportDefaultDeclaration, ExportAllDeclaration, TSExportAssignment, TSImportEqualsDeclaration"
+      }
+    },
+    {
+      "name": "no-namespaces",
+      "category": "module",
+      "title": "No namespaces",
+      "why": "Some compilers have no namespace support at all, even for namespaces that only contain types.",
+      "example": "namespace Shapes { export interface Point { x: number } }",
+      "workaround": "export interface Point { x: number }",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-new-target",
+      "category": "syntax",
+      "title": "No new.target",
+      "why": "Requires dynamic constructor identity.",
+      "test262": [
+        "new.target"
+      ],
+      "example": "if (new.target === Base) {}",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "MetaProperty[meta.name='new'][property.name='target']"
+      }
+    },
+    {
+      "name": "no-arguments",
+      "category": "syntax",
+      "title": "No arguments object",
+      "why": "Use rest parameters; arguments needs a dynamic array-like object.",
+      "example": "function f() { arguments.length }",
+      "workaround": "function f(...args: number[]) { args.length }",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-standalone-this",
+      "category": "syntax",
+      "title": "this only inside class methods, constructors, accessors and fields",
+      "why": "Outside a class there is no static receiver type: functions, function expressions and object-literal methods are rejected.",
+      "example": "function f() { return this.x }",
+      "workaround": "function f(self: Obj) { return self.x }",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-angle-bracket-cast",
+      "category": "syntax",
+      "title": "Use `as T`, not `<T>x`",
+      "why": "One cast syntax; angle brackets conflict with JSX-aware parsers.",
+      "example": "<number>value",
+      "workaround": "value as number",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "TSTypeAssertion"
+      }
+    },
+    {
+      "name": "no-double-assertion",
+      "category": "syntax",
+      "title": "No double type assertions (x as unknown as T)",
+      "why": "Compilers that compile from type annotations trust them; forcing a value to an unrelated type through unknown/any miscompiles there instead of failing.",
+      "example": "value as unknown as Point",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-function-type-members",
+      "category": "syntax",
+      "title": "No function-typed properties or method signatures in object types",
+      "why": "Function values stored in object fields, and methods declared in interfaces or type literals, have no static representation. Use classes, or pass callbacks as parameters.",
+      "example": "interface H { onDone: () => void }",
+      "enforce": {
+        "kind": "typed"
+      }
+    },
+    {
+      "name": "no-ts-suppressions",
+      "category": "syntax",
+      "title": "No @ts-ignore / @ts-nocheck",
+      "why": "Suppressions would let code bypass the checks the profile relies on.",
+      "example": "// @ts-ignore",
+      "enforce": {
+        "kind": "typescript-eslint",
+        "rule": "ban-ts-comment"
+      }
+    },
+    {
+      "name": "no-in-operator",
+      "category": "syntax",
+      "title": "No `in` operator",
+      "why": "Key membership on objects is dynamic; use instanceof or explicit fields.",
+      "example": "if (\"key\" in obj) {}",
+      "workaround": "if (obj.kind === \"a\") {}",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "BinaryExpression[operator='in']"
+      }
+    },
+    {
+      "name": "no-function-expressions",
+      "category": "syntax",
+      "title": "Use arrow functions instead of function expressions",
+      "why": "Function expressions carry a dynamic this.",
+      "example": "const f = function () {}",
+      "workaround": "const f = () => {}",
+      "enforce": {
+        "kind": "pattern",
+        "selector": ":not(MethodDefinition, Property[method=true], Property[kind='get'], Property[kind='set']) > FunctionExpression"
+      }
+    },
+    {
+      "name": "no-class-expressions",
+      "category": "syntax",
+      "title": "No class expressions",
+      "why": "Classes must be declared statically.",
+      "example": "const C = class {}",
+      "workaround": "class C {}",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "ClassExpression"
+      }
+    },
+    {
+      "name": "require-constructor-for-field-initializers",
+      "category": "syntax",
+      "title": "Classes with field initializers need an explicit constructor",
+      "why": "Static TypeScript runs field initializers from a declared constructor only.",
+      "example": "class A { n = 0 }",
+      "workaround": "class A { n: number; constructor() { this.n = 0 } }",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "ClassBody:not(:has(> MethodDefinition[kind='constructor'])) > :matches(PropertyDefinition, AccessorProperty)[static=false][value!=null]"
+      }
+    },
+    {
+      "name": "no-index-signatures",
+      "category": "syntax",
+      "title": "No index signatures (use Record or Map)",
+      "why": "Arbitrary keys on declared types defeat fixed layouts.",
+      "example": "interface Bag { [k: string]: number }",
+      "workaround": "type Bag = Record<string, number>",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "TSIndexSignature"
+      }
+    },
+    {
+      "name": "no-intersection-types",
+      "category": "syntax",
+      "title": "No intersection types (use inheritance)",
+      "why": "Intersections imply structural composition.",
+      "example": "type AB = A & B",
+      "workaround": "interface AB extends A, B {}",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "TSIntersectionType"
+      }
+    },
+    {
+      "name": "no-conditional-types",
+      "category": "syntax",
+      "title": "No conditional types",
+      "why": "Type-level computation the static compilers cannot represent.",
+      "example": "type T<X> = X extends string ? A : B",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "TSConditionalType"
+      }
+    },
+    {
+      "name": "no-mapped-types",
+      "category": "syntax",
+      "title": "No mapped types",
+      "why": "Type-level computation the static compilers cannot represent.",
+      "example": "type Flags<T> = { [K in keyof T]: boolean }",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "TSMappedType"
+      }
+    },
+    {
+      "name": "no-destructuring-assignment",
+      "category": "syntax",
+      "title": "No destructuring assignment",
+      "why": "Requires structural access patterns.",
+      "example": "[a, b] = [b, a]",
+      "workaround": "const t = a; a = b; b = t",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "AssignmentExpression > :matches(ObjectPattern, ArrayPattern).left, :matches(ForOfStatement, ForInStatement) > :matches(ObjectPattern, ArrayPattern).left"
+      }
+    },
+    {
+      "name": "no-comma-operator",
+      "category": "syntax",
+      "title": "Comma operator only in for-loop headers",
+      "why": "Sequence expressions obscure evaluation order.",
+      "example": "const x = (a++, b)",
+      "workaround": "a++; const x = b",
+      "enforce": {
+        "kind": "pattern",
+        "selector": ":not(ForStatement) > SequenceExpression"
+      }
+    },
+    {
+      "name": "no-void-operator",
+      "category": "syntax",
+      "title": "No void operator",
+      "why": "perry-wit rejects `void expr`; call the function as a statement instead.",
+      "example": "void run()",
+      "workaround": "run()",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "UnaryExpression[operator='void']"
+      }
+    },
+    {
+      "name": "no-definite-assignment",
+      "category": "syntax",
+      "title": "No definite-assignment assertions (x!: T)",
+      "why": "Needs a runtime check to stay sound.",
+      "example": "value!: number",
+      "workaround": "value: number = 0",
+      "enforce": {
+        "kind": "pattern",
+        "selector": ":matches(PropertyDefinition, VariableDeclarator)[definite=true]"
+      }
+    },
+    {
+      "name": "no-unknown",
+      "category": "syntax",
+      "title": "No unknown type",
+      "why": "Every value needs a static representation (ArkTS bans both any and unknown).",
+      "example": "let v: unknown",
+      "enforce": {
+        "kind": "pattern",
+        "selector": "TSUnknownKeyword"
+      }
+    },
+    {
+      "name": "no-proxy",
+      "category": "api",
+      "title": "No Proxy",
+      "why": "Proxies intercept property access at runtime; static object layouts cannot support them.",
+      "example": "new Proxy(target, handler)",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "Proxy"
+        ]
+      }
+    },
+    {
+      "name": "no-reflect",
+      "category": "api",
+      "title": "No Reflect",
+      "why": "Reflect operates on object layouts dynamically.",
+      "example": "Reflect.has(obj, \"a\")",
+      "workaround": "obj.a !== undefined",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "Reflect"
+        ]
+      }
+    },
+    {
+      "name": "no-eval",
+      "category": "api",
+      "title": "No eval or Function constructor",
+      "why": "Generating code from strings at runtime needs an interpreter or JIT.",
+      "example": "eval(code)",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "eval",
+          "Function"
+        ]
+      }
+    },
+    {
+      "name": "no-property-descriptors",
+      "category": "api",
+      "title": "No property descriptors",
+      "why": "Object.defineProperty and friends (including Object.create with descriptors) change an object's layout and attributes at runtime.",
+      "example": "Object.defineProperty(o, \"x\", { value: 1 })",
+      "workaround": "o.x = 1",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-prototype-apis",
+      "category": "api",
+      "title": "No Object.setPrototypeOf or getPrototypeOf",
+      "why": "Changing or inspecting prototype chains at runtime defeats static layouts.",
+      "example": "Object.setPrototypeOf(o, base)",
+      "workaround": "class Derived extends Base {}",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-symbols",
+      "category": "api",
+      "title": "No Symbol",
+      "why": "Symbol-keyed members cannot be laid out statically. Iteration protocols are a separate tier.",
+      "test262": [
+        "Symbol"
+      ],
+      "example": "const key = Symbol(\"k\")",
+      "workaround": "const key = \"k\"",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "Symbol"
+        ]
+      }
+    },
+    {
+      "name": "no-weak-collections",
+      "category": "api",
+      "title": "No WeakMap, WeakSet, WeakRef, FinalizationRegistry",
+      "why": "Need GC integration that AOT runtimes may lack.",
+      "test262": [
+        "WeakMap",
+        "WeakSet",
+        "WeakRef",
+        "FinalizationRegistry"
+      ],
+      "example": "new WeakMap()",
+      "workaround": "new Map()",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "WeakMap",
+          "WeakSet",
+          "WeakRef",
+          "FinalizationRegistry"
+        ]
+      }
+    },
+    {
+      "name": "no-map-set",
+      "category": "api",
+      "title": "No Map or Set",
+      "why": "Some targets only provide arrays and plain objects as collections.",
+      "example": "new Map<string, number>()",
+      "workaround": "const table: Record<string, number> = {}",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "Map",
+          "Set"
+        ]
+      }
+    },
+    {
+      "name": "no-date",
+      "category": "api",
+      "title": "No Date",
+      "why": "Some targets have no clock-backed Date object.",
+      "example": "Date.now()",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "Date"
+        ]
+      }
+    },
+    {
+      "name": "no-dynamic-regexp",
+      "category": "api",
+      "title": "No RegExp constructor (use literals)",
+      "why": "Patterns are compiled to automata at build time.",
+      "example": "new RegExp(pattern)",
+      "workaround": "/^[a-z]+$/",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "RegExp"
+        ]
+      }
+    },
+    {
+      "name": "no-thenable-resolve",
+      "category": "api",
+      "title": "Do not resolve a Promise with another Promise",
+      "why": "Stackless async lowering needs a single settlement step.",
+      "example": "resolve(fetchValue())",
+      "workaround": "fetchValue().then(resolve)",
+      "enforce": {
+        "kind": "typed"
+      }
+    },
+    {
+      "name": "no-promise-constructor",
+      "category": "api",
+      "title": "No new Promise(...)",
+      "why": "Some compilers support async functions and await but not constructing promises directly (TypeScriptCompiler), or have no Promise at all (Static TypeScript).",
+      "example": "new Promise((resolve) => resolve(1))",
+      "workaround": "Promise.resolve(1)",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-promises",
+      "category": "api",
+      "title": "No Promise",
+      "why": "Some targets have no Promise at all, not only no Promise constructor.",
+      "example": "Promise.resolve(1)",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "Promise"
+        ]
+      }
+    },
+    {
+      "name": "no-json-reviver-or-indent",
+      "category": "api",
+      "title": "No JSON.parse reviver or JSON.stringify indent",
+      "why": "JSON is decoded into static types and encoded without formatting; replacers are allowed.",
+      "example": "JSON.stringify(v, null, 2)",
+      "workaround": "JSON.stringify(v)",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-string-from-char-code",
+      "category": "api",
+      "title": "No String.fromCharCode or lone surrogates",
+      "why": "Strings may be UTF-8 internally.",
+      "example": "String.fromCharCode(72)",
+      "workaround": "String.fromCodePoint(72)",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-for-of-iterables",
+      "category": "api",
+      "title": "for...of only over arrays and strings",
+      "why": "General iteration protocols need Symbol.iterator, which is a separate tier.",
+      "example": "for (const [k, v] of map) {}",
+      "workaround": "map.forEach((v, k) => {})",
+      "enforce": {
+        "kind": "typed"
+      }
+    },
+    {
+      "name": "no-host-apis",
+      "category": "api",
+      "title": "No host or Node APIs (Buffer, process, node: modules, web globals)",
+      "why": "Host capabilities are injected through ports, not ambient globals.",
+      "example": "Buffer.from(text)",
+      "enforce": {
+        "kind": "pattern",
+        "globals": [
+          "Buffer",
+          "process",
+          "require",
+          "module",
+          "exports",
+          "__dirname",
+          "__filename",
+          "global",
+          "console",
+          "fetch",
+          "setTimeout",
+          "setInterval",
+          "clearTimeout",
+          "clearInterval",
+          "queueMicrotask",
+          "TextEncoder",
+          "TextDecoder",
+          "URL",
+          "performance",
+          "navigator",
+          "window",
+          "document"
+        ]
+      }
+    },
+    {
+      "name": "no-any",
+      "category": "type",
+      "title": "No explicit any",
+      "why": "Every value needs a static representation.",
+      "example": "let v: any",
+      "enforce": {
+        "kind": "typescript-eslint",
+        "rule": "no-explicit-any"
+      }
+    },
+    {
+      "name": "no-unsafe-access",
+      "category": "type",
+      "title": "No member access or calls on untyped values",
+      "why": "Property offsets and call targets must be known statically.",
+      "example": "(v as any).run()",
+      "enforce": {
+        "kind": "typescript-eslint",
+        "rule": "no-unsafe-member-access",
+        "also": [
+          "no-unsafe-call"
+        ]
+      }
+    },
+    {
+      "name": "no-throw-non-error",
+      "category": "type",
+      "title": "Only throw Error values",
+      "why": "Exceptions need a known representation.",
+      "example": "throw \"failed\"",
+      "workaround": "throw new Error(\"failed\")",
+      "enforce": {
+        "kind": "typescript-eslint",
+        "rule": "only-throw-error"
+      }
+    },
+    {
+      "name": "require-variant-object-unions",
+      "category": "type",
+      "title": "Unions of several object types must be { tag, val } variants",
+      "why": "A union may mix primitives with at most one object type; unions of object types must use the WIT variant shape { tag: <literal>, val: T }. Other discriminants (kind, type) are rejected.",
+      "example": "type R = { ok: A } | { err: B }",
+      "workaround": "type R = { tag: \"ok\"; val: A } | { tag: \"err\"; val: B }",
+      "enforce": {
+        "kind": "typed"
+      }
+    },
+    {
+      "name": "no-computed-field-access",
+      "category": "type",
+      "title": "obj[key] only on Record, Map-like dictionaries and arrays",
+      "why": "Computed access on class instances defeats fixed layouts.",
+      "example": "point[axis]",
+      "workaround": "axis === \"x\" ? point.x : point.y",
+      "enforce": {
+        "kind": "typed"
+      }
+    },
+    {
+      "name": "no-delete-required-property",
+      "category": "type",
+      "title": "delete only on Record dictionaries and optional properties",
+      "why": "Removing a required field breaks a fixed object layout.",
+      "example": "delete point.x",
+      "workaround": "point.x = 0",
+      "enforce": {
+        "kind": "typed"
+      }
+    },
+    {
+      "name": "no-bigint-tostring",
+      "category": "type",
+      "title": "Convert bigint with String(b) or a template, not b.toString()",
+      "why": "Methods on bigint values may be unsupported even where bigint arithmetic and conversion work.",
+      "example": "big.toString()",
+      "workaround": "String(big)",
+      "enforce": {
+        "kind": "typed"
+      }
+    },
+    {
+      "name": "no-top-level-side-effects",
+      "category": "module",
+      "title": "Module top level may only import, export and declare",
+      "why": "Opt-in, conservative: snapshotting runtimes (Wizer) fail on async work still pending after the top level runs. This rule bans all top-level calls, which is stricter than that.",
+      "example": "const started = Date.now()",
+      "workaround": "function started() { return Date.now() }",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-top-level-await",
+      "category": "module",
+      "title": "No top-level await",
+      "why": "Module evaluation must complete synchronously.",
+      "test262": [
+        "top-level-await"
+      ],
+      "example": "await init()",
+      "workaround": "export async function main() { await init() }",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "no-non-erasable-syntax",
+      "category": "config",
+      "title": "Only erasable TypeScript syntax (no enums, namespaces, parameter properties, import =)",
+      "why": "Type-stripping toolchains must be able to drop types without transforming code. Matches TypeScript's erasableSyntaxOnly: type-only namespaces and declare enum are fine.",
+      "example": "enum Color { Red }",
+      "workaround": "const Color = { Red: 0 } as const",
+      "enforce": {
+        "kind": "custom"
+      }
+    },
+    {
+      "name": "require-explicit-export-types",
+      "category": "config",
+      "title": "Exports carry explicit types",
+      "why": "Compilers and JSR need declarations without inference.",
+      "example": "export function f(n: number) { return n }",
+      "workaround": "export function f(n: number): number { return n }",
+      "enforce": {
+        "kind": "typescript-eslint",
+        "rule": "explicit-module-boundary-types"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "ArkTS (HarmonyOS)",
+  "source": "https://github.com/openharmony/docs/blob/master/en/application-dev/quick-start/typescript-to-arkts-migration-guide.md",
+  "status": "docs",
+  "verifiedWith": null,
+  "rules": {
+    "no-delete": "error",
+    "no-for-in": "error",
+    "no-prototype-assignment": "error",
+    "no-extend-native": "error",
+    "no-proto": "error",
+    "no-var": "error",
+    "no-generators": "error",
+    "no-private-fields": "error",
+    "no-global-this": "warn",
+    "no-new-target": "error",
+    "no-standalone-this": "error",
+    "no-angle-bracket-cast": "error",
+    "no-ts-suppressions": "error",
+    "no-in-operator": "error",
+    "no-function-expressions": "error",
+    "no-class-expressions": "error",
+    "no-index-signatures": "error",
+    "no-intersection-types": "error",
+    "no-conditional-types": "error",
+    "no-mapped-types": "error",
+    "no-destructuring-assignment": "error",
+    "no-comma-operator": "error",
+    "no-definite-assignment": "warn",
+    "no-unknown": "error",
+    "no-any": "error",
+    "no-unsafe-access": "error",
+    "no-throw-non-error": "error",
+    "no-computed-field-access": "error",
+    "no-proxy": "error",
+    "no-reflect": "error",
+    "no-eval": "error",
+    "no-property-descriptors": "error",
+    "no-prototype-apis": "error"
+  },
+  "notes": {
+    "no-global-this": "ArkTS reports globalThis as a warning that 'will cause compilation to fail' in future versions.",
+    "no-unsafe-access": "Implied: any/unknown are banned, so no untyped values exist; ESObject is the restricted escape hatch.",
+    "no-eval": "ArkTS bans eval; the Function constructor is not listed. Some Reflect methods (get, set, has, ownKeys) are not listed either."
+  },
+  "removed": {
+    "no-symbols": "ArkTS keeps Symbol.iterator; no-symbols bans all Symbol use.",
+    "no-for-of-iterables": "The current guide has no for..of restriction (older releases did).",
+    "no-non-erasable-syntax": "ArkTS supports enum and namespace; it bans only parameter properties and import =.",
+    "require-explicit-export-types": "ArkTS restricts return-type inference only in specific cases; require-explicit-export-types requires explicit types on every export."
+  },
+  "missing": [
+    "object spread",
+    "destructuring declarations and parameters",
+    "object literals without a declared type",
+    "utility types beyond Partial/Required/Readonly/Record",
+    "nested function declarations"
+  ]
+}

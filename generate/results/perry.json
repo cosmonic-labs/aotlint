@@ -1,0 +1,451 @@
+{
+  "compiler": "perry",
+  "version": "0.5.1665",
+  "date": "2026-12-02T21:16:36.552Z",
+  "results": {
+    "control": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-delete": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-for-in": {
+      "compiled": true,
+      "expected": "a,b",
+      "output": "a,b",
+      "matches": true
+    },
+    "no-prototype-assignment": {
+      "compiled": true,
+      "expected": "b",
+      "output": "b",
+      "matches": true
+    },
+    "no-extend-native": {
+      "compiled": true,
+      "expected": "7",
+      "output": "7",
+      "matches": true
+    },
+    "no-proto": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "hi",
+      "matches": true
+    },
+    "no-var": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-generators": {
+      "compiled": true,
+      "expected": "1,2",
+      "output": "1,2",
+      "matches": true
+    },
+    "no-bigint": {
+      "compiled": true,
+      "expected": "27021597764222979",
+      "output": "27021597764222979",
+      "matches": true
+    },
+    "no-private-fields": {
+      "compiled": true,
+      "expected": "42",
+      "output": "42",
+      "matches": true
+    },
+    "no-global-this": {
+      "compiled": true,
+      "expected": "present",
+      "output": "present",
+      "matches": true
+    },
+    "no-dynamic-import": {
+      "compiled": true,
+      "expected": "object",
+      "output": "object",
+      "matches": true
+    },
+    "no-new-target": {
+      "compiled": true,
+      "expected": "base",
+      "output": "base",
+      "matches": true
+    },
+    "no-arguments": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-standalone-this": {
+      "compiled": true,
+      "expected": "unbound",
+      "output": "unbound",
+      "matches": true
+    },
+    "no-angle-bracket-cast": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-double-assertion": {
+      "compiled": true,
+      "expected": "x1",
+      "output": "x1",
+      "matches": true
+    },
+    "no-function-type-members": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-ts-suppressions": {
+      "compiled": true,
+      "expected": "x",
+      "output": "x",
+      "matches": true
+    },
+    "no-in-operator": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-function-expressions": {
+      "compiled": true,
+      "expected": "fe",
+      "output": "fe",
+      "matches": true
+    },
+    "no-class-expressions": {
+      "compiled": true,
+      "expected": "ce",
+      "output": "ce",
+      "matches": true
+    },
+    "require-constructor-for-field-initializers": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-index-signatures": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-intersection-types": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-conditional-types": {
+      "compiled": true,
+      "expected": "s",
+      "output": "s",
+      "matches": true
+    },
+    "no-mapped-types": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-destructuring-assignment": {
+      "compiled": true,
+      "expected": "21",
+      "output": "21",
+      "matches": true
+    },
+    "no-comma-operator": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-definite-assignment": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-unknown": {
+      "compiled": true,
+      "expected": "uk",
+      "output": "uk",
+      "matches": true
+    },
+    "no-proxy": {
+      "compiled": true,
+      "expected": "object",
+      "output": "object",
+      "matches": true
+    },
+    "no-symbols": {
+      "compiled": true,
+      "expected": "Symbol(k)",
+      "output": "Symbol(k)",
+      "matches": true
+    },
+    "no-weak-collections": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-dynamic-regexp": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-thenable-resolve": {
+      "compiled": true,
+      "expected": "settled",
+      "output": "settled",
+      "matches": true
+    },
+    "no-promise-constructor": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-json-reviver-or-indent": {
+      "compiled": true,
+      "expected": "{\n  \"a\": 1\n}",
+      "output": "{\n  \"a\": 1\n}",
+      "matches": true
+    },
+    "no-string-from-char-code": {
+      "compiled": true,
+      "expected": "Hi",
+      "output": "Hi",
+      "matches": true
+    },
+    "no-for-of-iterables": {
+      "compiled": true,
+      "expected": "a",
+      "output": "a",
+      "matches": true
+    },
+    "no-host-apis": {
+      "compiled": true,
+      "expected": "host\nok",
+      "output": "host\nok",
+      "matches": true
+    },
+    "no-any": {
+      "compiled": true,
+      "expected": "4",
+      "output": "4",
+      "matches": true
+    },
+    "no-unsafe-access": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-throw-non-error": {
+      "compiled": true,
+      "expected": "boom",
+      "output": "boom",
+      "matches": true
+    },
+    "require-variant-object-unions": {
+      "compiled": true,
+      "expected": "A",
+      "output": "A",
+      "matches": true
+    },
+    "no-delete-required-property": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-bigint-tostring": {
+      "compiled": true,
+      "expected": "15",
+      "output": "15",
+      "matches": true
+    },
+    "no-computed-field-access": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-top-level-side-effects": {
+      "compiled": true,
+      "expected": "2,1",
+      "output": "2,1",
+      "matches": true
+    },
+    "no-top-level-await": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-non-erasable-syntax": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "require-explicit-export-types": {
+      "compiled": true,
+      "expected": "2,4",
+      "output": "2,4",
+      "matches": true
+    },
+    "no-es-modules": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-async-functions": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-promises": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-map-set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-date": {
+      "compiled": true,
+      "expected": "ok",
+      "output": "ok",
+      "matches": true
+    },
+    "no-void-operator": {
+      "compiled": true,
+      "expected": "undefined",
+      "output": "undefined",
+      "matches": true
+    },
+    "no-extend-native#replace": {
+      "compiled": true,
+      "expected": "42",
+      "output": "42",
+      "matches": true
+    },
+    "no-extend-native#object-prototype": {
+      "compiled": true,
+      "expected": "7",
+      "output": "7",
+      "matches": true
+    },
+    "no-proto#untyped": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "hi",
+      "matches": true
+    },
+    "no-proto#literal-instanceof": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-bigint#constructor": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-map-set#set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-reflect": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-eval": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-eval#function-constructor": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-property-descriptors": {
+      "compiled": true,
+      "expected": "4",
+      "output": "4",
+      "matches": true
+    },
+    "no-prototype-apis": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "hi",
+      "matches": true
+    },
+    "no-weak-collections#weak-set": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-weak-collections#weak-ref": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-namespaces": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-thenable-resolve#async-return": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-thenable-resolve#then-return": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    }
+  }
+}

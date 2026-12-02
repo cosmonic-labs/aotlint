@@ -1,0 +1,19 @@
+{
+  "generated": true,
+  "name": "Porffor",
+  "source": "https://github.com/CanadaHonk/porffor",
+  "status": "verified",
+  "verifiedWith": "alpha 27 (09fd45a 2026-11-28)",
+  "rules": {
+    "no-double-assertion": "error",
+    "no-ts-suppressions": "error",
+    "no-extend-native": "error",
+    "no-proto": "error"
+  },
+  "evidence": {
+    "no-double-assertion": "compiles but prints \"7993\" where Node prints \"x1\"",
+    "no-ts-suppressions": "compiles but prints \"7992\" where Node prints \"x\"",
+    "no-extend-native": "replace: compiles but prints \"1\" where Node prints \"42\"",
+    "no-proto": "literal-instanceof: compiles but prints \"false\" where Node prints \"true\""
+  }
+}

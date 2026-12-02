@@ -1,0 +1,53 @@
+{
+  "name": "aotlint",
+  "version": "0.0.0",
+  "description": "ESLint rules for TypeScript that must compile on ahead-of-time TypeScript compilers",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cosmonic-labs/aotlint.git"
+  },
+  "homepage": "https://github.com/cosmonic-labs/aotlint#readme",
+  "bugs": "https://github.com/cosmonic-labs/aotlint/issues",
+  "keywords": ["eslint", "eslintplugin", "eslint-plugin", "typescript", "aot", "ahead-of-time", "compiler", "lint", "portability", "wasm"],
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "docs": "node generate/docs.mjs"
+  },
+  "engines": {
+    "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+  },
+  "devDependencies": {
+    "@bytecodealliance/jco": "1.43.0",
+    "@bytecodealliance/preview3-shim": "0.15.0",
+    "@perryts/perry": "0.5.1665",
+    "eslint": "10.16.0",
+    "perry-wit": "https://github.com/ahirner/perry-wit/releases/download/v0.2.4/perry-wit-0.2.4.tgz",
+    "porffor": "0.0.0-alpha.27",
+    "pxt-core": "13.3.2",
+    "pxt-microbit": "9.1.2",
+    "scriptc": "0.4.17",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "configs",
+    "RULES.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "eslint": "^9.0.0 || ^10.0.0",
+    "typescript": ">=5.0.0 <6.1.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "types": "src/index.d.ts"
+}

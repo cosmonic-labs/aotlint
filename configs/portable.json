@@ -1,0 +1,12 @@
+{
+  "name": "portable",
+  "description": "Code that Perry, Porffor, scriptc, perry-wit, TypeScriptCompiler and ArkTS all accept: the union of their profiles. ArkTS's part comes from its documentation and is not tested.",
+  "extends": [
+    "perry",
+    "porffor",
+    "scriptc",
+    "perry-wit",
+    "typescriptcompiler",
+    "arkts"
+  ]
+}

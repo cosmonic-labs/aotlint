@@ -1,0 +1,430 @@
+{
+  "compiler": "typescriptcompiler",
+  "version": "v0.0-pre-alpha141",
+  "date": "2026-12-02T21:16:45.245Z",
+  "results": {
+    "control": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-delete": {
+      "compiled": false,
+      "expected": "true",
+      "message": "probe.ts:3:56: error: the operand of a 'delete' operator must be optional\n  const o: { a?: number; b: number } = { a: 1, b: 2 }; delete o.a; return (\"\" + (o.a === undefined));\n                                                       ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-for-in": {
+      "compiled": true,
+      "expected": "a,b",
+      "output": "a,b",
+      "matches": true
+    },
+    "no-prototype-assignment": {
+      "compiled": false,
+      "expected": "b",
+      "message": "probe.ts:3:4: error: can't resolve property/field/base 'prototype' of class 'W'\n\n  (W.prototype as any).name = () => \"b\"; return new W().name();\n   ^\nprobe.ts:3:4: error: Class member 'prototype' can't be found\n  (W.prototype as any).name = () => \"b\"; return new W().name();\n   ^\nverify/.work/typescriptcompiler/no-prototype-assi"
+    },
+    "no-extend-native": {
+      "compiled": false,
+      "expected": "7",
+      "message": "probe.ts:3:4: error: can't resolve property/field/base 'prototype' of class 'Array'\n\n  (Array.prototype as any).tccHelper = () => 7; return (\"\" + (([] as any).tccHelper()));\n   ^\nprobe.ts:3:4: error: Class member 'prototype' can't be found\n  (Array.prototype as any).tccHelper = () => 7; return (\"\" + (([] as any).tccHelper()));\n   ^\nverify/.w"
+    },
+    "no-proto": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "undefined",
+      "matches": false
+    },
+    "no-var": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-generators": {
+      "compiled": true,
+      "expected": "1,2",
+      "output": "1,2",
+      "matches": true
+    },
+    "no-bigint": {
+      "compiled": true,
+      "expected": "27021597764222979",
+      "output": "27021597764222979",
+      "matches": true
+    },
+    "no-private-fields": {
+      "compiled": true,
+      "expected": "42",
+      "output": "42",
+      "matches": true
+    },
+    "no-global-this": {
+      "compiled": false,
+      "expected": "present",
+      "message": "probe.ts:3:21: error: can't resolve name: globalThis\n  const g: object = globalThis; return g === undefined ? \"missing\" : \"present\";\n                    ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-dynamic-import": {
+      "compiled": false,
+      "expected": "object",
+      "message": "probe.ts:3:17: error: dynamic 'import()' is not supported: use an import declaration\n  return typeof import(\"./probe-dep.ts\");\n                ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-new-target": {
+      "compiled": false,
+      "expected": "base",
+      "message": "probe.ts:1:53: error: 'new.target' and 'import.meta' are not supported\nclass B { kind: string; constructor() { this.kind = new.target === B ? \"base\" : \"sub\"; } }\n                                                    ^\nprobe.ts:1:1: error: failed statement\nclass B { kind: string; constructor() { this.kind = new.target === B ? \"base\" : \"sub\"; } }\n^"
+    },
+    "no-arguments": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-standalone-this": {
+      "compiled": true,
+      "expected": "unbound",
+      "output": "unbound",
+      "matches": true
+    },
+    "no-angle-bracket-cast": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-double-assertion": {
+      "compiled": true,
+      "expected": "x1",
+      "output": "NaN",
+      "matches": false
+    },
+    "no-function-type-members": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-ts-suppressions": {
+      "compiled": false,
+      "expected": "x",
+      "message": "probe.ts:4:19: error: type '\"x\"' is not assignable to type 'number'\nconst n: number = \"x\"; return (\"\" + (n));\n                  ^\nprobe.ts:4:7: error: Can't resolve variable 'n' type\nconst n: number = \"x\"; return (\"\" + (n));\n      ^\nprobe.ts:2:1: error: failed statement\nfunction probe():"
+    },
+    "no-in-operator": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-function-expressions": {
+      "compiled": true,
+      "expected": "fe",
+      "output": "fe",
+      "matches": true
+    },
+    "no-class-expressions": {
+      "compiled": true,
+      "expected": "ce",
+      "output": "ce",
+      "matches": true
+    },
+    "require-constructor-for-field-initializers": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-index-signatures": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-intersection-types": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-conditional-types": {
+      "compiled": true,
+      "expected": "s",
+      "output": "s",
+      "matches": true
+    },
+    "no-mapped-types": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-destructuring-assignment": {
+      "compiled": true,
+      "expected": "21",
+      "output": "21",
+      "matches": true
+    },
+    "no-comma-operator": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-definite-assignment": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-unknown": {
+      "compiled": true,
+      "expected": "uk",
+      "output": "uk",
+      "matches": true
+    },
+    "no-proxy": {
+      "compiled": false,
+      "expected": "object",
+      "message": "probe.ts:3:39: error: can't resolve name: Proxy\n  const o: object = {}; const p = new Proxy(o, {}); return typeof p;\n                                      ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-symbols": {
+      "compiled": true,
+      "expected": "Symbol(k)",
+      "output": "Symbol(k)",
+      "matches": true
+    },
+    "no-weak-collections": {
+      "compiled": true,
+      "expected": "1",
+      "output": "undefined",
+      "matches": false
+    },
+    "no-dynamic-regexp": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-thenable-resolve": {
+      "compiled": false,
+      "expected": "settled",
+      "message": "probe.ts:1:33: error: 'Promise' is a namespace, not a class: 'new' needs a class\nconst nested: Promise<number> = new Promise<number>((res) => res(Promise.resolve(1)));\n                                ^\nprobe.ts:1:1: error: failed statement\nconst nested: Promise<number> = new Promise<number>((res) => res(Promise.resolve(1)));\n^"
+    },
+    "no-promise-constructor": {
+      "compiled": false,
+      "expected": "made",
+      "message": "probe.ts:3:30: error: 'Promise' is a namespace, not a class: 'new' needs a class\n  const p: Promise<number> = new Promise<number>((res) => res(1)); return p === undefined ? \"missing\" : \"made\";\n                             ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-json-reviver-or-indent": {
+      "compiled": false,
+      "expected": "{\n  \"a\": 1\n}",
+      "message": "probe.ts:3:13: error: Expected 1 arguments, but got 2.\n  const v = JSON.parse('{\"a\":1}', (_k: string, x: any) => x) as { a: number }; return JSON.stringify(v, null, 2);\n            ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-string-from-char-code": {
+      "compiled": true,
+      "expected": "Hi",
+      "output": "Hi",
+      "matches": true
+    },
+    "no-for-of-iterables": {
+      "compiled": true,
+      "expected": "a",
+      "output": "a",
+      "matches": true
+    },
+    "no-host-apis": {
+      "compiled": true,
+      "expected": "host\nok",
+      "output": "host\nok",
+      "matches": true
+    },
+    "no-any": {
+      "compiled": true,
+      "expected": "4",
+      "output": "4",
+      "matches": true
+    },
+    "no-unsafe-access": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-throw-non-error": {
+      "compiled": true,
+      "expected": "boom",
+      "output": "boom",
+      "matches": true
+    },
+    "require-variant-object-unions": {
+      "compiled": true,
+      "expected": "A",
+      "output": "A",
+      "matches": true
+    },
+    "no-delete-required-property": {
+      "compiled": false,
+      "expected": "2",
+      "message": "probe.ts:3:55: error: the operand of a 'delete' operator must be optional\n  const o: { a: number; b: number } = { a: 1, b: 2 }; delete (o as { a?: number }).a; return (\"\" + (o.b));\n                                                      ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-bigint-tostring": {
+      "compiled": true,
+      "expected": "15",
+      "output": "15",
+      "matches": true
+    },
+    "no-computed-field-access": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-top-level-side-effects": {
+      "compiled": true,
+      "expected": "2,1",
+      "output": "2,1",
+      "matches": true
+    },
+    "no-top-level-await": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-non-erasable-syntax": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "require-explicit-export-types": {
+      "compiled": true,
+      "expected": "2,4",
+      "output": "2,4",
+      "matches": true
+    },
+    "no-es-modules": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-async-functions": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-promises": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-map-set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-date": {
+      "compiled": true,
+      "expected": "ok",
+      "output": "ok",
+      "matches": true
+    },
+    "no-void-operator": {
+      "compiled": true,
+      "expected": "undefined",
+      "output": "undefined",
+      "matches": true
+    },
+    "no-extend-native#replace": {
+      "compiled": false,
+      "expected": "42",
+      "message": "probe.ts:3:4: error: can't resolve property/field/base 'prototype' of class 'Array'\n\n  (Array.prototype as any).at = () => 42; return \"\" + [1].at(0);\n   ^\nprobe.ts:3:4: error: Class member 'prototype' can't be found\n  (Array.prototype as any).at = () => 42; return \"\" + [1].at(0);\n   ^\nverify/.work/typescriptcompiler/no-exte"
+    },
+    "no-extend-native#object-prototype": {
+      "compiled": false,
+      "expected": "7",
+      "message": "probe.ts:3:4: error: 'Object' is a type here, not a value\n  (Object.prototype as any).tccExtra = 7; return \"\" + ({} as any).tccExtra;\n   ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-proto#untyped": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "RUN ERROR: tslang: error: uncaught exception: TypeError: a key the type of the value in the value of type any has not got can't be written\n    at .any_keys_16531204555878764044<!ts.tuple<>>\n    at probe\n    at main",
+      "matches": false
+    },
+    "no-proto#literal-instanceof": {
+      "compiled": false,
+      "expected": "true",
+      "message": "probe.ts:3:50: error: Class member '.rtti' can't be found\n  const a: any = { __proto__: [] }; return \"\" + (a instanceof Array);\n                                                 ^\nprobe.ts:3:50: error: Can't resolve property '.rtti' of type Array\n  const a: any = { __proto__: [] }; return \"\" + (a instanceof Array);\n                                                 ^\n/User"
+    },
+    "no-bigint#constructor": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-map-set#set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-reflect": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-eval": {
+      "compiled": false,
+      "expected": "2",
+      "message": "probe.ts:3:15: error: can't resolve name: eval\n  return \"\" + eval(\"1 + 1\");\n              ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-eval#function-constructor": {
+      "compiled": false,
+      "expected": "3",
+      "message": "probe.ts:3:13: error: 'new' on a function is not supported: declare a class with a constructor\n  const f = new Function(\"return 3\") as () => number; return \"\" + f();\n            ^\nprobe.ts:2:1: error: failed statement\nfunction probe(): string {\n^"
+    },
+    "no-property-descriptors": {
+      "compiled": false,
+      "expected": "4",
+      "message": "probe.ts:3:33: error: 'Object.defineProperty' is supported for a dictionary or an 'any' given a literal descriptor of a 'value' (and 'writable', 'enumerable', 'configurable', which are not kept); a getter, a setter, or another object is not\n  const o: { x?: number } = {}; Object.defineProperty(o, \"x\", { value: 4 }); return \"\" + o.x;\n                                ^\ngenerate/.work/typescriptcompiler/no-reflection-apis--d"
+    },
+    "no-prototype-apis": {
+      "compiled": false,
+      "expected": "hi",
+      "message": "probe.ts:3:52: error: 'Object.setPrototypeOf' is not supported: an object has no prototype here. Its class or its literal decides what it has\n  const base = { greet: \"hi\" }; const o: any = {}; Object.setPrototypeOf(o, base); return \"\" + o.greet;\n                                                   ^\nprobe.ts:2:1: error: failed statement\nfunction probe("
+    },
+    "no-weak-collections#weak-set": {
+      "compiled": true,
+      "expected": "true",
+      "output": "false",
+      "matches": false
+    },
+    "no-weak-collections#weak-ref": {
+      "compiled": false,
+      "expected": "true",
+      "message": "probe.ts:3:62: warning: Not applicable logical operator for type: '{v:s32}'\n  const k = { v: 5 }; const r = new WeakRef(k); return \"\" + (r.deref() === k);\n                                                             ^\nprobe.ts:3:33: error: 'llvm.ptrtoint' op operand #0 must be LLVM pointer type or LLVM dialect-compatible vector of LLVM pointer type, but got '!llvm"
+    },
+    "no-namespaces": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-thenable-resolve#async-return": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-thenable-resolve#then-return": {
+      "compiled": false,
+      "expected": "made",
+      "message": "probe.ts:3:30: error: Can't resolve property 'then' of type s32\n  const p: Promise<number> = Promise.resolve(1).then(() => Promise.resolve(2)); return p === undefined ? \"missing\" : \"made\";\n                             ^\nprobe.ts:3:9: error: Can't resolve variable 'p' type\n  const p: Promise<number> = Promise.resolve(1).then(() => Promise.resolve(2)); return "
+    }
+  }
+}

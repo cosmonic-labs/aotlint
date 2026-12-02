@@ -1,0 +1,442 @@
+{
+  "compiler": "scriptc",
+  "version": "0.4.17",
+  "date": "2026-12-02T21:16:41.113Z",
+  "results": {
+    "control": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-delete": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-for-in": {
+      "compiled": true,
+      "expected": "a,b",
+      "output": "a,b",
+      "matches": true
+    },
+    "no-prototype-assignment": {
+      "compiled": true,
+      "expected": "b",
+      "output": "b",
+      "matches": true
+    },
+    "no-extend-native": {
+      "compiled": false,
+      "expected": "7",
+      "message": "probe.ts:3:63 - error SC1090: method calls like '([] as any).tccHelper' is not supported yet\n\n  2 | function probe(): string {\n  3 |   (Array.prototype as any).tccHelper = () => 7; return (\"\" + (([] as any).tccHelper()));\n    |                                                               ^~~~~~~~~~~~~~~~~~~~~~~\n  4 | }\n\n1 error."
+    },
+    "no-proto": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "undefined",
+      "matches": false
+    },
+    "no-var": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-generators": {
+      "compiled": true,
+      "expected": "1,2",
+      "output": "1,2",
+      "matches": true
+    },
+    "no-bigint": {
+      "compiled": true,
+      "expected": "27021597764222979",
+      "output": "27021597764222979",
+      "matches": true
+    },
+    "no-private-fields": {
+      "compiled": true,
+      "expected": "42",
+      "output": "42",
+      "matches": true
+    },
+    "no-global-this": {
+      "compiled": true,
+      "expected": "present",
+      "output": "present",
+      "matches": true
+    },
+    "no-dynamic-import": {
+      "compiled": true,
+      "expected": "object",
+      "output": "object",
+      "matches": true
+    },
+    "no-new-target": {
+      "compiled": true,
+      "expected": "base",
+      "output": "base",
+      "matches": true
+    },
+    "no-arguments": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-standalone-this": {
+      "compiled": false,
+      "expected": "unbound",
+      "message": "probe.ts:1:33 - error SC0001: 'this' implicitly has type 'any' because it does not have a type annotation.\n\n  1 | function who(): string { return this === undefined ? \"unbound\" : \"bound\"; }\n    |                                 ^~~~\n  2 | function probe(): string {\n\n1 error."
+    },
+    "no-angle-bracket-cast": {
+      "compiled": true,
+      "expected": "6",
+      "output": "6",
+      "matches": true
+    },
+    "no-double-assertion": {
+      "compiled": false,
+      "expected": "x1",
+      "message": "probe.ts:3:13 - error SC1090: 'string' values where 'number' is expected is not supported yet\n\n  2 | function probe(): string {\n  3 |   const n = (\"x\" as any) as number; return (\"\" + (n + 1));\n    |             ^~~~~~~~~~~~~~~~~~~~~~\n  4 | }\n\nprobe.ts:3:51 - error SC2004: uses of 'n' inherit the blocker on its declaration\n\n  2 | function probe(): string {\n  3 |   const n = (\"x\" as any) as number; return (\"\" +"
+    },
+    "no-function-type-members": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-ts-suppressions": {
+      "compiled": false,
+      "expected": "x",
+      "message": "probe.ts:4:19 - error SC1090: 'string' values where 'number' is expected is not supported yet\n\n  3 |   // @ts-ignore\n  4 | const n: number = \"x\"; return (\"\" + (n));\n    |                   ^~~\n  5 | }\n\nprobe.ts:4:38 - error SC2004: uses of 'n' inherit the blocker on its declaration\n\n  3 |   // @ts-ignore\n  4 | const n: number = \"x\"; return (\"\" + (n));\n    |                                      ^\n  5 | }\n\n  hint"
+    },
+    "no-in-operator": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-function-expressions": {
+      "compiled": true,
+      "expected": "fe",
+      "output": "fe",
+      "matches": true
+    },
+    "no-class-expressions": {
+      "compiled": true,
+      "expected": "ce",
+      "output": "ce",
+      "matches": true
+    },
+    "require-constructor-for-field-initializers": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-index-signatures": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-intersection-types": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-conditional-types": {
+      "compiled": true,
+      "expected": "s",
+      "output": "s",
+      "matches": true
+    },
+    "no-mapped-types": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-destructuring-assignment": {
+      "compiled": true,
+      "expected": "21",
+      "output": "21",
+      "matches": true
+    },
+    "no-comma-operator": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-definite-assignment": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-unknown": {
+      "compiled": true,
+      "expected": "uk",
+      "output": "uk",
+      "matches": true
+    },
+    "no-proxy": {
+      "compiled": true,
+      "expected": "object",
+      "output": "object",
+      "matches": true
+    },
+    "no-symbols": {
+      "compiled": true,
+      "expected": "Symbol(k)",
+      "output": "Symbol(k)",
+      "matches": true
+    },
+    "no-weak-collections": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-dynamic-regexp": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-thenable-resolve": {
+      "compiled": true,
+      "expected": "settled",
+      "output": "settled",
+      "matches": true
+    },
+    "no-promise-constructor": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-json-reviver-or-indent": {
+      "compiled": true,
+      "expected": "{\n  \"a\": 1\n}",
+      "output": "{\n  \"a\": 1\n}",
+      "matches": true
+    },
+    "no-string-from-char-code": {
+      "compiled": true,
+      "expected": "Hi",
+      "output": "Hi",
+      "matches": true
+    },
+    "no-for-of-iterables": {
+      "compiled": true,
+      "expected": "a",
+      "output": "a",
+      "matches": true
+    },
+    "no-host-apis": {
+      "compiled": true,
+      "expected": "host\nok",
+      "output": "host\nok",
+      "matches": true
+    },
+    "no-any": {
+      "compiled": true,
+      "expected": "4",
+      "output": "4",
+      "matches": true
+    },
+    "no-unsafe-access": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-throw-non-error": {
+      "compiled": true,
+      "expected": "boom",
+      "output": "boom",
+      "matches": true
+    },
+    "require-variant-object-unions": {
+      "compiled": true,
+      "expected": "A",
+      "output": "A",
+      "matches": true
+    },
+    "no-delete-required-property": {
+      "compiled": false,
+      "expected": "2",
+      "message": "probe.ts:3:55 - error SC1090: 'delete' of 'a': the operand's type '{ a: number; b: number }' declares 'a' required, so it cannot be absent (only an optional field, 'f?: T', has an absent state that Object.keys, 'in' and JSON.stringify follow; make 'a' optional if the program must remove it) is not supported yet\n\n  2 | function probe(): string {\n  3 |   const o: { a: number; b: number } = { a: 1, b: 2 }; delete (o as { a?: number }).a; return (\"\" + (o.b));\n    |                          "
+    },
+    "no-bigint-tostring": {
+      "compiled": true,
+      "expected": "15",
+      "output": "15",
+      "matches": true
+    },
+    "no-computed-field-access": {
+      "compiled": true,
+      "expected": "2",
+      "output": "2",
+      "matches": true
+    },
+    "no-top-level-side-effects": {
+      "compiled": true,
+      "expected": "2,1",
+      "output": "2,1",
+      "matches": true
+    },
+    "no-top-level-await": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-non-erasable-syntax": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "require-explicit-export-types": {
+      "compiled": true,
+      "expected": "2,4",
+      "output": "2,4",
+      "matches": true
+    },
+    "no-es-modules": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-async-functions": {
+      "compiled": true,
+      "expected": "called",
+      "output": "called",
+      "matches": true
+    },
+    "no-promises": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-map-set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-date": {
+      "compiled": true,
+      "expected": "ok",
+      "output": "ok",
+      "matches": true
+    },
+    "no-void-operator": {
+      "compiled": true,
+      "expected": "undefined",
+      "output": "undefined",
+      "matches": true
+    },
+    "no-extend-native#replace": {
+      "compiled": false,
+      "expected": "42",
+      "message": "probe.ts:3:3 - error SC1092: replacing the built-in 'Array.prototype.at' here is not supported: the program calls it at probe.ts:3:55, and compiled code does not read a built-in member from its object, so the call would not see the change\n\n  2 | function probe(): string {\n  3 |   (Array.prototype as any).at = () => 42; return \"\" + [1].at(0);\n    |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n  4 | }\n\n  hint: a program may change a member of a built-in object only when nothing it compiles uses that member nativ"
+    },
+    "no-extend-native#object-prototype": {
+      "compiled": true,
+      "expected": "7",
+      "output": "RUN ERROR: Uncaught TypeError: scriptc: Object.prototype reflection and mutation are not supported yet [SC1090]",
+      "matches": false
+    },
+    "no-proto#untyped": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "hi",
+      "matches": true
+    },
+    "no-proto#literal-instanceof": {
+      "compiled": false,
+      "expected": "true",
+      "message": "probe.ts:3:63 - error SC1090: 'instanceof Array' (this built-in class has no run-time class test yet: test what the value has instead, such as `typeof value === \"object\" && value !== null && \"member\" in value`) is not supported yet\n\n  2 | function probe(): string {\n  3 |   const a: any = { __proto__: [] }; return \"\" + (a instanceof Array);\n    |                                                               ^~~~~\n  4 | }\n\n1 error."
+    },
+    "no-bigint#constructor": {
+      "compiled": true,
+      "expected": "5",
+      "output": "5",
+      "matches": true
+    },
+    "no-map-set#set": {
+      "compiled": true,
+      "expected": "1",
+      "output": "1",
+      "matches": true
+    },
+    "no-reflect": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-eval": {
+      "compiled": true,
+      "expected": "2",
+      "output": "RUN ERROR: Uncaught EvalError: Code generation from strings disallowed for this context",
+      "matches": false
+    },
+    "no-eval#function-constructor": {
+      "compiled": false,
+      "expected": "3",
+      "message": "probe.ts:3:13 - error SC1090: 'number' values where '() => number' is expected is not supported yet\n\n  2 | function probe(): string {\n  3 |   const f = new Function(\"return 3\") as () => number; return \"\" + f();\n    |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  4 | }\n\nprobe.ts:3:67 - error SC2004: uses of 'f' inherit the blocker on its declaration\n\n  2 |"
+    },
+    "no-property-descriptors": {
+      "compiled": false,
+      "expected": "4",
+      "message": "probe.ts:3:33 - error SC2020: 'Object.defineProperty' is part of the standard library types but has no scriptc lowering yet\n\n  2 | function probe(): string {\n  3 |   const o: { x?: number } = {}; Object.defineProperty(o, \"x\", { value: 4 }); return \"\" + o.x;\n    |                                 ^~~~~~~~~~~~~~~~~~~~~\n  4 | }\n\n  hint: the type checker sees the full standard library, but only the supported surface compiles (https://scriptc.dev/limitations)\n\n1 error."
+    },
+    "no-prototype-apis": {
+      "compiled": true,
+      "expected": "hi",
+      "output": "hi",
+      "matches": true
+    },
+    "no-weak-collections#weak-set": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-weak-collections#weak-ref": {
+      "compiled": true,
+      "expected": "true",
+      "output": "true",
+      "matches": true
+    },
+    "no-namespaces": {
+      "compiled": true,
+      "expected": "3",
+      "output": "3",
+      "matches": true
+    },
+    "no-thenable-resolve#async-return": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    },
+    "no-thenable-resolve#then-return": {
+      "compiled": true,
+      "expected": "made",
+      "output": "made",
+      "matches": true
+    }
+  }
+}
